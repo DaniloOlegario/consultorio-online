@@ -1,0 +1,18 @@
+# Python
+venv/
+.venv/
+env/
+__pycache__/
+*.pyc
+
+# Banco de Dados e Configurações
+*.db
+.env
+
+# Frontend (Se a pasta web/node_modules estiver aqui)
+node_modules/
+dist/
+
+# Sistema
+.DS_Store
+Thumbs.db

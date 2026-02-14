@@ -1,0 +1,117 @@
+/* Reset de tela cheia */
+.login-container {
+  background-color: #000 !important;
+  height: 100vh;
+  width: 100vw;
+  display: flex !important;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  overflow: hidden;
+}
+
+/* O Card que você sentiu falta */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 60px 40px;
+  text-align: center;
+  border: 1px solid #111; /* Borda sutil do card */
+  border-radius: 4px;
+  background-color: #050505;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Logo com tamanho equilibrado */
+.logo-login {
+  width: 140px !important; 
+  height: auto;
+  margin-bottom: 20px;
+  opacity: 0.8;
+}
+
+/* Tipografia de luxo */
+.signature-title {
+  font-family: 'Playfair Display', serif !important;
+  color: #fff !important;
+  font-size: 24px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.tagline {
+  color: #4A4A4A;
+  font-size: 9px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  margin-bottom: 60px;
+}
+
+/* Formulário e Inputs alinhados */
+.login-form-box {
+  width: 100%;
+}
+
+.input-group-custom {
+  width: 100%;
+  margin-bottom: 35px;
+  text-align: left;
+}
+
+.input-label-custom {
+  color: #4A4A4A;
+  font-size: 9px;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.input-field-custom {
+  width: 100%;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #333 !important;
+  color: white !important;
+  padding: 10px 0 !important;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Botão Assinatura */
+.btn-access-custom {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #222;
+  color: #555;
+  padding: 16px;
+  margin-top: 20px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 11px;
+  transition: 0.3s;
+}
+
+.btn-access-custom:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Link de cadastro (O que tinha sumido) */
+.register-link {
+  display: block;
+  margin-top: 40px;
+  color: #333;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.register-link:hover {
+  color: #4A4A4A;
+}
