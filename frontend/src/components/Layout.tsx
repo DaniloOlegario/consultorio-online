@@ -1,72 +1,115 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import logoImg from '../assets/logo.jpeg'; 
+import { type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import logoImg from "../assets/logo.jpeg";
 
 interface LayoutProps {
-  children: React.ReactNode;
-  userNome?: string | null;
-  userTipo?: string | null; // Agora ele será lido!
+  userNome: string;
+  userTipo: string;
+  children: ReactNode;
 }
 
-const Layout = ({ children, userNome, userTipo }: LayoutProps) => {
+const Layout = ({ userNome, userTipo, children }: LayoutProps) => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
     localStorage.clear();
-    navigate('/');
+    navigate("/login");
   };
 
   return (
-    <div className="min-vh-100 d-flex flex-column" style={{ backgroundColor: '#000', color: '#fff' }}>
-      {/* HEADER PREMIUM - IGUAL À IMAGEM */}
-      <header className="py-4" style={{ backgroundColor: '#000' }}>
-        <div className="container d-flex justify-content-between align-items-center">
-          <div className="d-flex align-items-center gap-3">
-            <img src={logoImg} alt="Logo" style={{ width: '40px', opacity: 0.7 }} />
-            <div>
-              <div className="d-flex align-items-center gap-2">
-                <h1 className="m-0 fs-4 fw-light" style={{ letterSpacing: '1px' }}>
-                  Bem-vinda, {userNome || 'Dra. Tamires Prado'}
-                </h1>
-                
-                {/* O USERTIPO SENDO USADO AQUI PARA MATAR O ERRO */}
-                {userTipo && (
-                  <span style={{ 
-                    fontSize: '9px', 
-                    padding: '2px 8px', 
-                    border: '1px solid #c5a059', 
-                    color: '#c5a059', 
-                    borderRadius: '10px',
-                    textTransform: 'uppercase',
-                    letterSpacing: '1px'
-                  }}>
-                    {userTipo}
-                  </span>
-                )}
-              </div>
-              <p className="text-secondary small m-0" style={{ fontSize: '10px', letterSpacing: '2px' }}>
-                SISTEMA DE GESTÃO ATIVA
-              </p>
-            </div>
+    <div
+      style={{
+        backgroundColor: "#000",
+        minHeight: "100vh",
+        color: "#fff",
+        fontFamily: "sans-serif",
+      }}
+    >
+      <header
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          padding: "30px 60px",
+          backgroundColor: "#000",
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
+          <img
+            src={logoImg}
+            alt="Logo"
+            style={{ width: "50px", opacity: 0.8 }}
+          />
+          <div style={{ textAlign: "left" }}>
+            <h1
+              style={{
+                margin: 0,
+                fontSize: "28px",
+                fontWeight: "400",
+                letterSpacing: "1px",
+                fontFamily: "'Playfair Display', serif", // Restaurado
+              }}
+            >
+              Bem-vindo(a), {userNome}{" "}
+              <span
+                style={{
+                  fontSize: "10px",
+                  verticalAlign: "middle",
+                  border: "1px solid #c5a059",
+                  padding: "2px 6px",
+                  borderRadius: "10px",
+                  color: "#c5a059",
+                  marginLeft: "10px",
+                }}
+              >
+                {userTipo}
+              </span>
+            </h1>
+            <p
+              style={{
+                margin: "5px 0 0 0",
+                fontSize: "10px",
+                color: "#4A4A4A",
+                letterSpacing: "3px", // Restaurado
+              }}
+            >
+              SISTEMA DE GESTÃO ATIVA
+            </p>
           </div>
+        </div>
 
-          <button 
-            onClick={handleLogout} 
-            className="btn btn-sm border-danger text-danger"
-            style={{ fontSize: '12px', padding: '5px 15px', background: 'transparent' }}
+        <nav>
+          <button
+            onClick={handleLogout}
+            style={{
+              background: "none",
+              border: "1px solid #ff0000",
+              color: "#ff0000",
+              padding: "12px 25px",
+              fontSize: "12px",
+              fontWeight: "bold",
+              cursor: "pointer",
+              letterSpacing: "2px", // Restaurado
+              textTransform: "uppercase", // Restaurado
+            }}
           >
             SAIR
           </button>
-        </div>
+        </nav>
       </header>
 
-      {/* CONTEÚDO PRINCIPAL */}
-      <main className="flex-grow-1 container py-4">
-        {children}
-      </main>
+      <main>{children}</main>
 
-      <footer className="py-4 text-center" style={{ color: '#333', fontSize: '10px' }}>
-        &copy; 2026 TI INFRASTRUCTURE SYSTEM - MASTER ACCESS [cite: 2026-01-25]
+      <footer
+        style={{
+          textAlign: "center",
+          padding: "40px",
+          fontSize: "8px",
+          color: "#1a1a1a",
+          letterSpacing: "2px",
+        }}
+      >
+        © 2026 TI INFRASTRUCTURE SYSTEM - MASTER ACCESS [cite: 2026-01-25]
       </footer>
     </div>
   );

@@ -2,39 +2,72 @@ from pydantic import BaseModel, EmailStr
 from datetime import datetime
 from typing import Optional, List
 
-# --- SCHEMAS DE USUÁRIO (Unificado) ---
+# --- SCHEMAS DE USUÁRIO ---
 class UserBase(BaseModel):
     nome: str
     email: EmailStr
-    tipo: str  # 'master', 'nutri', ou 'paciente'
+    tipo: str = "paciente"
 
 class UserCreate(UserBase):
-    email: str
     password: str
+    peso: Optional[float] = None
+    altura: Optional[float] = None
+    imc: Optional[float] = None
+
+class RegistroRequest(BaseModel):
+    nome: str
+    email: str
+    senha: str
+    peso: float
+    altura: float
+    imc: float
 
 class UserUpdate(BaseModel):
     nome: Optional[str] = None
     email: Optional[EmailStr] = None
     pago: Optional[bool] = None
     status_pagamento: Optional[str] = None
+    peso: Optional[float] = None
+    altura: Optional[float] = None
+    imc: Optional[float] = None
 
 class User(UserBase):
     id: int
     pago: bool = False
     status_pagamento: Optional[str] = "pendente"
     data_criacao: datetime
+    peso: Optional[float] = None
+    altura: Optional[float] = None
+    imc: Optional[float] = None
 
     class Config:
-        from_attributes = True # Permite ler do banco de dados (SQLAlchemy)
+        from_attributes = True
 
-# --- SCHEMAS DE TOKEN (Autenticação) ---
+# --- SCHEMAS DE TOKEN ---
 class Token(BaseModel):
     access_token: str
     token_type: str
-    user_type: str # Para o React saber se manda pro Dashboard Master ou Nutri
+    user_type: str
 
 class TokenData(BaseModel):
     email: Optional[str] = None
+
+# --- SCHEMAS DE AGENDAMENTO (Onde estava o erro) ---
+class AgendamentoBase(BaseModel):
+    paciente_id: int
+    data: datetime
+    tipo_consulta: str = "Online"
+    status: str = "confirmado"
+    link_meet: Optional[str] = None
+
+class AgendamentoCreate(AgendamentoBase):
+    pass
+
+class Agendamento(AgendamentoBase): # Nome exato que o atributo estava buscando
+    id: int
+
+    class Config:
+        from_attributes = True
 
 # --- SCHEMAS DE PRONTUÁRIO ---
 class ProntuarioBase(BaseModel):
@@ -45,24 +78,14 @@ class ProntuarioBase(BaseModel):
 class ProntuarioCreate(ProntuarioBase):
     pass
 
-class Prontuario(ProntuarioBase): # Nome corrigido: Adeus 'Pronturaio'!
+class Prontuario(ProntuarioBase):
     id: int
     data_criacao: datetime
 
     class Config:
         from_attributes = True
 
-# --- SCHEMAS DE AGENDAMENTO ---
-class AgendamentoBase(BaseModel):
-    paciente_id: int
-    data_hora: datetime
-    status: str = "agendado"
-
-class AgendamentoCreate(AgendamentoBase):
-    pass
-
-class Agendamento(AgendamentoBase):
-    id: int
-
-    class Config:
-        from_attributes = True
+# --- EXTRAS ---
+class LoginRequest(BaseModel):
+    email: str
+    senha: str

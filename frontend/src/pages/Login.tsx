@@ -19,17 +19,15 @@ const Login: React.FC = () => {
       if (response.status === 200) {
         const { access_token, user } = response.data;
 
-        // --- AJUSTE DE MESTRE AQUI ---
-        // Salvamos o objeto 'user' inteiro como string JSON para o ProtectedRoute conseguir ler
         localStorage.setItem("token", access_token);
         localStorage.setItem("user", JSON.stringify(user));
+        localStorage.setItem("user_id", user.id.toString());
+        localStorage.setItem("user_nome", user.nome);
 
-        const cargo = user.tipo.toUpperCase().trim(); // Padronizado para Maiúsculo
-
+        const cargo = user.tipo ? user.tipo.toUpperCase().trim() : "";
         console.log("Login realizado como:", cargo);
 
-        // Redirecionamento baseado no cargo retornado pelo seu main.py
-        if (cargo === "MASTER") {
+        if (cargo === "TI" || cargo === "MASTER") {
           navigate("/admin-master");
         } else if (cargo === "NUTRI") {
           navigate("/nutridashboard");
@@ -45,7 +43,6 @@ const Login: React.FC = () => {
     }
   };
 
-  // --- SEU LAYOUT ORIGINAL ABAIXO (INTOCADO) ---
   const inputStyle = {
     width: "100%",
     background: "transparent",
@@ -109,6 +106,7 @@ const Login: React.FC = () => {
         <form onSubmit={handleLogin}>
           <div style={{ marginBottom: "35px", textAlign: "left" }}>
             <label
+              htmlFor="email" // Liga ao ID do input abaixo
               style={{
                 color: "#4A4A4A",
                 fontSize: "9px",
@@ -118,7 +116,10 @@ const Login: React.FC = () => {
               E-MAIL
             </label>
             <input
+              id="email" // ID para acessibilidade
+              name="email" // Name para o Autofill do navegador
               type="email"
+              autoComplete="email"
               style={inputStyle}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -127,6 +128,7 @@ const Login: React.FC = () => {
           </div>
           <div style={{ marginBottom: "35px", textAlign: "left" }}>
             <label
+              htmlFor="password" // Liga ao ID do input abaixo
               style={{
                 color: "#4A4A4A",
                 fontSize: "9px",
@@ -136,7 +138,10 @@ const Login: React.FC = () => {
               SENHA
             </label>
             <input
+              id="password" // ID para acessibilidade
+              name="password" // Name para o Autofill do navegador
               type="password"
+              autoComplete="current-password"
               style={inputStyle}
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
@@ -168,7 +173,9 @@ const Login: React.FC = () => {
           >
             NOVO PACIENTE?
             <span
-              onClick={() => navigate("/registro-paciente")}
+              onClick={() =>
+                window.open("https://wa.me/5511999999999", "_blank")
+              }
               style={{
                 color: "#c5a059",
                 cursor: "pointer",
@@ -176,7 +183,7 @@ const Login: React.FC = () => {
                 fontWeight: "bold",
               }}
             >
-              CRIAR MINHA JORNADA
+              AGENDAR CONSULTA
             </span>
           </p>
         </div>
